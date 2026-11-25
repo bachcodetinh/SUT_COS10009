@@ -1,0 +1,103 @@
+4
+Ngọt
+3 (Tuyển Tập Nhạc Ngọt Mới Trẻ Sôi Động 2019)
+2019
+4
+images/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019.jpg
+13
+MÀU (đen trắng)
+sounds/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019/01_mau_den_trang.wav
+MẾU MÁO (T.T)
+sounds/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019/02_meu_mao_t_t.wav
+EM CÓ CHẮC KHÔNG (.) (bài ca rebound)
+sounds/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019/03_em_co_chac_khong_bai_ca_rebound.wav
+GIẢ VỜ
+sounds/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019/04_gia_vo.wav
+CHUÔNG BÁO THỨC (sáng rồi)
+sounds/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019/05_chuong_bao_thuc_sang_roi.wav
+(sau đây là) DỰ BÁO THỜI TIẾT (cho các vùng ngày mai)
+sounds/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019/06_sau_day_la_du_bao_thoi_tiet_cho_cac_vung_ngay_mai.wav
+CHUYỂN KÊNH (sản phẩm này không phải là thuốc)
+sounds/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019/07_chuyen_kenh_san_pham_nay_khong_phai_la_thuoc.wav
+HẾT THỜI
+sounds/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019/08_het_thoi.wav
+VÉ ĐI THIÊN ĐƯỜNG (một chiều)
+sounds/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019/09_ve_di_thien_duong_mot_chieu.wav
+(tôi) ĐI TRÚ ĐÔNG
+sounds/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019/10_toi_di_tru_dong.wav
+(bé)
+sounds/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019/11_be.wav
+LẦN CUỐI (đi bên em xót xa người ơi)
+sounds/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019/12_lan_cuoi_di_ben_em_xot_xa_nguoi_oi.wav
+RU MÌNH
+sounds/3_tuyen_tap_nhac_ngot_moi_tre_soi_dong_2019/14_ru_minh.wav
+Ngọt
+Gieo
+2022
+4
+images/gieo.jpg
+11
+Bạn Thỏ Tivi Nhỏ
+sounds/gieo/01_ban_tho_tivi_nho.wav
+Mấy Khi
+sounds/gieo/02_may_khi.wav
+Em Trang Trí
+sounds/gieo/03_em_trang_tri.wav
+Điểm Đến Cuối Cùng
+sounds/gieo/04_diem_den_cuoi_cung.wav
+Em Trong Đầu
+sounds/gieo/05_em_trong_dau.wav
+Chào Buổi Sáng
+sounds/gieo/06_chao_buoi_sang.wav
+Thấy Chưa
+sounds/gieo/07_thay_chua.wav
+Đá Tan
+sounds/gieo/08_da_tan.wav
+Đêm Hôm Qua
+sounds/gieo/09_dem_hom_qua.wav
+Gieo
+sounds/gieo/10_gieo.wav
+Mất Tích
+sounds/gieo/11_mat_tich.wav
+Ngọt
+Ng`bthg
+2017
+4
+images/ng_bthg.jpg
+7
+Xin cho tôi
+sounds/ng_bthg/01_xin_cho_toi.flac
+Cho
+sounds/ng_bthg/02_cho.flac
+Kho báu
+sounds/ng_bthg/03_kho_bau.flac
+Kẻ thù
+sounds/ng_bthg/04_ke_thu.flac
+Bartender
+sounds/ng_bthg/05_bartender.flac
+Em dạo này
+sounds/ng_bthg/07_em_dao_nay.flac
+Một ngày không mưa
+sounds/ng_bthg/08_mot_ngay_khong_mua.flac
+Ngọt
+suýt 1 - 2
+2024
+4
+images/suyt_1_2.jpg
+8
+Chuyện Dở Dang
+sounds/suyt_1_2/01_chuyen_do_dang_ngot.flac
+Mơ Làm Ma
+sounds/suyt_1_2/02_mo_lam_ma_ngot_tho_trauma.flac
+Hay Là
+sounds/suyt_1_2/03_hay_la_ngot.flac
+Thắp Hương / Hoá Vàng
+sounds/suyt_1_2/04_thap_huong_05_hoa_vang_ngot_quyen_thien_dac.flac
+Quen Lắm
+sounds/suyt_1_2/06_quen_lam_ngot.flac
+Chiều Hồ Tây
+sounds/suyt_1_2/07_chieu_ho_tay_ngot.flac
+Leo Đèo
+sounds/suyt_1_2/08_leo_deo_ngot.flac
+Chuyện Thường
+sounds/suyt_1_2/09_chuyen_thuong_ngot.flac
