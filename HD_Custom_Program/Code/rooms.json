@@ -1,0 +1,94 @@
+[
+    {
+        "room_id": "301",
+        "room_name": "Truong Gia Binh",
+        "capacity": 10,
+        "room_type": {
+            "category": "Lecture Room",
+            "has_projector": true,
+            "has_TV": true,
+            "has_AC": true,
+            "has_media_equipment": false,
+            "has_window_for_sun_light": true
+
+        }
+    },
+    {
+        "room_id": "302",
+        "room_name": "Bill Gates",
+        "capacity": 30,
+        "room_type": {
+            "category": "Lecture Room",
+            "has_projector": true,
+            "has_TV": true,
+            "has_AC": true,
+            "has_media_equipment": false,
+            "has_window_for_sun_light": true
+        }
+    },
+    {
+        "room_id": "303",
+        "room_name": "Elon Musk",
+        "capacity": 30,
+        "room_type": {
+            "category": "Lecture Room",
+            "has_projector": true,
+            "has_TV": true,
+            "has_AC": true,
+            "has_media_equipment": false,
+            "has_window_for_sun_light": true
+        }
+    },
+    {
+        "room_id": "304",
+        "room_name": "Media",
+        "capacity": 20,
+        "room_type": {
+            "category": "Media Room",
+            "has_projector": true,
+            "has_TV": true,
+            "has_AC": true,
+            "has_media_equipment": true,
+            "has_window_for_sun_light": false
+        }
+    },
+    {
+        "room_id": "306",
+        "room_name": "Melbourne",
+        "capacity": 20,
+        "room_type": {
+            "category": "Lecture Room",
+            "has_projector": true,
+            "has_TV": true,
+            "has_AC": true,
+            "has_media_equipment": false,
+            "has_window_for_sun_light": false
+        }
+    },
+    {
+        "room_id": "307",
+        "room_name": "Sydney",
+        "capacity": 30,
+        "room_type": {
+            "category": "Lecture Room",
+            "has_projector": true,
+            "has_TV": true,
+            "has_AC": true,
+            "has_media_equipment": false,
+            "has_window_for_sun_light": true
+        }
+    },
+    {
+        "room_id": "308",
+        "room_name": "Community Room",
+        "capacity": 50,
+        "room_type": {
+            "category": "Community Room",
+            "has_projector": true,
+            "has_TV": true,
+            "has_AC": true,
+            "has_media_equipment": false,
+            "has_window_for_sun_light": false
+        }
+    }
+]
