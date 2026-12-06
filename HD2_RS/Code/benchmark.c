@@ -118,7 +118,9 @@ void print_first_10(const int *arr, int scale) {
     printf("\n");
 }
 
-long long fibonacci(int lim) {
+
+
+__attribute__((noinline)) long long fibonacci(int lim) {
     if (lim <= 1) {
         return lim;
     }
@@ -184,13 +186,14 @@ int main(void) {
 
     for (int idx = 0; idx < num_fib_n; idx++) {
         int n = FIB_N[idx];
+        volatile int input_n = n;
         int reps_fib = (n <= 15) ? BATCH_REPS : 1;
 
         for (int i = 0; i < SAMPLE; i++) {
             volatile long long res_fib = 0;
             double start_fib = get_time_sec();
             for (int rep = 0; rep < reps_fib; rep++) {
-                res_fib = fibonacci(n);
+                res_fib = fibonacci(input_n);
             }
             double end_fib = get_time_sec();
             double elapsed = (end_fib - start_fib) / (double)reps_fib;
