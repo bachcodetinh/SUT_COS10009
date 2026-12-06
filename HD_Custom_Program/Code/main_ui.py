@@ -9,14 +9,16 @@ from booking_service import (
     sort_bookings,
 )
 
+# File path constants
 ROOMS_FILE = "rooms.json"
 BOOKINGS_FILE = "bookings.json"
 
-
+# --- TIME CONVERSION HELPERS ---
+# Converts integer minutes from midnight (e.g., 540) into "HH:MM" string ("09:00").
 def minutes_to_hhmm(minutes):
     return f"{minutes // 60:02d}:{minutes % 60:02d}"
 
-
+# Parses and validates an "HH:MM" string into integer minutes from midnight (0 to 1440).
 def hhmm_to_minutes(time_str):
     parts = time_str.strip().split(":")
     if len(parts) != 2:
@@ -29,19 +31,20 @@ def hhmm_to_minutes(time_str):
         raise ValueError("Time cannot exceed 24:00.")
     return total
 
-
+# --- MAIN GUI SETUP ---
 def draw_ui(root, rooms, bookings):
+    # Configure main window properties
     root.title("Student HQ - Campus Room Booking System (COS10009 HD)")
     root.geometry("1180x680")
     root.configure(bg="#f4f6f9")
 
-    # Lưu trữ trạng thái cục bộ trong dict (tránh dùng global variables)
+    # Local dictionary to track active selection and filtered list without global variables
     ui_state = {
         "selected_booking_id": None,
         "displayed_bookings": list(bookings),
     }
 
-    # --- HEADER ---
+    # --- TOP HEADER BANNER ---
     header = tk.Frame(root, bg="#1e293b", height=55)
     header.pack(fill=tk.X)
     tk.Label(
@@ -52,18 +55,18 @@ def draw_ui(root, rooms, bookings):
         bg="#1e293b",
     ).pack(side=tk.LEFT, padx=20, pady=12)
 
-    # --- MAIN CONTAINER ---
+    # --- TWO-COLUMN LAYOUT CONTAINERS ---
     main_frame = tk.Frame(root, bg="#f4f6f9")
     main_frame.pack(fill=tk.BOTH, expand=True, padx=15, pady=12)
 
     left_panel = tk.Frame(main_frame, bg="#f4f6f9", width=410)
     left_panel.pack(side=tk.LEFT, fill=tk.Y, padx=(0, 12))
-    left_panel.pack_propagate(False)
+    left_panel.pack_propagate(False) # Lock left panel width
 
     right_panel = tk.Frame(main_frame, bg="#f4f6f9")
     right_panel.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True)
 
-    # --- BẢNG DANH SÁCH PHÒNG (LEFT TOP) ---
+    # --- ROOMS DIRECTORY TABLE (LEFT TOP) ---
     room_frame = tk.LabelFrame(
         left_panel, text=" Campus Rooms Directory ", font=("Segoe UI", 10, "bold"), bg="white", padx=8, pady=8
     )
@@ -81,16 +84,18 @@ def draw_ui(root, rooms, bookings):
     room_tree.column("type", width=135)
     room_tree.pack(fill=tk.X)
 
+    # Populate rooms table from loaded Room objects
     for r in rooms:
         cat = r.room_type.get("category", "General") if isinstance(r.room_type, dict) else str(r.room_type)
         room_tree.insert("", tk.END, values=(r.room_id, r.room_name, r.capacity, cat))
 
-    # --- FORM ĐẶT / CẬP NHẬT PHÒNG (LEFT BOTTOM) ---
+    # --- RESERVATION INPUT FORM (LEFT BOTTOM) ---
     form_frame = tk.LabelFrame(
         left_panel, text=" Reservation Details ", font=("Segoe UI", 10, "bold"), bg="white", padx=12, pady=10
     )
     form_frame.pack(fill=tk.BOTH, expand=True)
 
+    # Form state variables with default sample values
     room_options = [f"{r.room_id} - {r.room_name} (Cap: {r.capacity})" for r in rooms]
     room_var = tk.StringVar(value=room_options[0] if room_options else "")
     student_id_var = tk.StringVar(value="SWC00082")
@@ -100,10 +105,12 @@ def draw_ui(root, rooms, bookings):
     end_var = tk.StringVar(value="11:00")
     selected_lbl_var = tk.StringVar(value="Mode: Create New Booking")
 
+    # Mode indicator label (Create vs Edit)
     tk.Label(form_frame, textvariable=selected_lbl_var, font=("Segoe UI", 9, "italic"), fg="#2563eb", bg="white").grid(
         row=0, column=0, columnspan=2, sticky="w", pady=(0, 8)
     )
 
+    # Dynamically render form labels and input widgets in a grid
     fields = [
         ("Select Room:", ttk.Combobox(form_frame, textvariable=room_var, values=room_options, state="readonly", width=28)),
         ("Student ID:", ttk.Entry(form_frame, textvariable=student_id_var, width=31)),
@@ -113,6 +120,7 @@ def draw_ui(root, rooms, bookings):
         ("End Time (HH:MM):", ttk.Entry(form_frame, textvariable=end_var, width=31)),
     ]
 
+    # --- SEARCH & SORT TOOLBAR (RIGHT TOP) ---
     for idx, (label_text, widget) in enumerate(fields, start=1):
         tk.Label(form_frame, text=label_text, bg="white", font=("Segoe UI", 9)).grid(row=idx, column=0, sticky="w", pady=5)
         widget.grid(row=idx, column=1, sticky="w", pady=5, padx=(8, 0))
@@ -120,7 +128,7 @@ def draw_ui(root, rooms, bookings):
     btn_frame = tk.Frame(form_frame, bg="white")
     btn_frame.grid(row=7, column=0, columnspan=2, pady=(14, 4))
 
-    # --- THANH CÔNG CỤ TÌM KIẾM & SẮP XẾP (RIGHT TOP) ---
+    # --- SEARCH & SORT TOOLBAR (RIGHT TOP) ---
     toolbar = tk.LabelFrame(
         right_panel, text=" Search & Sort (Merge Sort) ", font=("Segoe UI", 10, "bold"), bg="white", padx=10, pady=8
     )
@@ -139,7 +147,7 @@ def draw_ui(root, rooms, bookings):
     )
     sort_combo.pack(side=tk.LEFT, padx=4)
 
-    # --- BẢNG DANH SÁCH BOOKING (RIGHT CENTER) ---
+    # --- BOOKINGS DATA TABLE (RIGHT CENTER) ---
     table_frame = tk.LabelFrame(
         right_panel, text=" Active & Historical Reservations ", font=("Segoe UI", 10, "bold"), bg="white", padx=8, pady=8
     )
@@ -165,16 +173,18 @@ def draw_ui(root, rooms, bookings):
     booking_tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
     scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
 
-    # --- STATUS BANNER (BOTTOM) ---
+    # --- BOTTOM STATUS BAR ---
     status_var = tk.StringVar(value="Ready. Loaded rooms and bookings successfully.")
     status_bar = tk.Label(
         root, textvariable=status_var, bd=1, relief=tk.SUNKEN, anchor=tk.W, bg="#e2e8f0", font=("Segoe UI", 9), padx=10
     )
     status_bar.pack(side=tk.BOTTOM, fill=tk.X)
 
-    # --- HÀM XỬ LÝ SỰ KIỆN (CONTROLLER / EVENT ROUTING) ---
+    # --- EVENT CONTROLLER ---
+    # Central dispatcher handling REFRESH, CLEAR, CREATE, UPDATE, and CANCEL actions.
     def handle_user_input(action):
         if action == "REFRESH":
+            # Filter, sort, and redraw rows in the bookings table
             filtered = filter_bookings(bookings, search_var.get())
             sorted_list = sort_bookings(filtered, sort_var.get())
             ui_state["displayed_bookings"] = sorted_list
@@ -189,11 +199,11 @@ def draw_ui(root, rooms, bookings):
                 )
             return
 
+        # Reset form inputs and switch back to Create mode
         if action == "CLEAR":
             ui_state["selected_booking_id"] = None
             selected_lbl_var.set("Mode: Create New Booking")
             
-            # Xóa trắng hoặc đưa các ô nhập liệu về mặc định
             if room_options:
                 room_var.set(room_options[0])
             student_id_var.set("")
@@ -206,6 +216,7 @@ def draw_ui(root, rooms, bookings):
             status_var.set("Form cleared. Ready to create a new reservation.")
             return
 
+        # Extract form inputs, parse times, and call create_booking or update_booking
         if action in ("CREATE", "UPDATE"):
             try:
                 raw_room = room_var.get().split(" - ")[0].strip()
@@ -239,6 +250,7 @@ def draw_ui(root, rooms, bookings):
             else:
                 messagebox.showwarning("Booking Conflict / Error", msg)
 
+        # Prompt for confirmation and cancel the selected booking
         elif action == "CANCEL":
             target_id = ui_state["selected_booking_id"]
             if target_id is None:
@@ -253,6 +265,8 @@ def draw_ui(root, rooms, bookings):
                 else:
                     messagebox.showwarning("Error", msg)
 
+    # --- TABLE SELECTION CALLBACK ---
+    # Populates the left form with data from the clicked table row and enters Edit mode.
     def on_row_select(_event):
         selected = booking_tree.selection()
         if not selected:
@@ -274,6 +288,7 @@ def draw_ui(root, rooms, bookings):
         end_var.set(times[1])
         status_var.set(f"Selected Booking #{b_id} ({values[6]}).")
 
+    # --- EVENT BINDINGS & ACTION BUTTONS ---
     booking_tree.bind("<<TreeviewSelect>>", on_row_select)
     search_entry.bind("<KeyRelease>", lambda _e: handle_user_input("REFRESH"))
     sort_combo.bind("<<ComboboxSelected>>", lambda _e: handle_user_input("REFRESH"))
@@ -298,9 +313,11 @@ def draw_ui(root, rooms, bookings):
         width=15, command=lambda: handle_user_input("CLEAR")
     ).grid(row=1, column=1, padx=4, pady=4)
 
+    # Initial population of the bookings table
     handle_user_input("REFRESH")
 
-
+# --- APPLICATION ENTRY POINT ---
+# Loads initial JSON data, launches the Tkinter event loop, and saves bookings on window close.
 def main():
     rooms, bookings = load_data(ROOMS_FILE, BOOKINGS_FILE)
     root = tk.Tk()
