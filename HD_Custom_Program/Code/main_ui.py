@@ -192,6 +192,17 @@ def draw_ui(root, rooms, bookings):
         if action == "CLEAR":
             ui_state["selected_booking_id"] = None
             selected_lbl_var.set("Mode: Create New Booking")
+            
+            # Xóa trắng hoặc đưa các ô nhập liệu về mặc định
+            if room_options:
+                room_var.set(room_options[0])
+            student_id_var.set("")
+            student_name_var.set("")
+            date_var.set("")
+            start_var.set("")
+            end_var.set("")
+            booking_tree.selection_remove(booking_tree.selection())
+            
             status_var.set("Form cleared. Ready to create a new reservation.")
             return
 
@@ -267,29 +278,25 @@ def draw_ui(root, rooms, bookings):
     search_entry.bind("<KeyRelease>", lambda _e: handle_user_input("REFRESH"))
     sort_combo.bind("<<ComboboxSelected>>", lambda _e: handle_user_input("REFRESH"))
 
-    tk.Button(
-        btn_frame, text="Create Booking", bg="#16a34a", fg="white", font=("Segoe UI", 9, "bold"),
-        width=14, command=lambda: handle_user_input("CREATE")
+    ttk.Button(
+        btn_frame, text="Create Booking",
+        width=15, command=lambda: handle_user_input("CREATE")
     ).grid(row=0, column=0, padx=4, pady=4)
 
-    tk.Button(
-        btn_frame, text="Update Selected", bg="#2563eb", fg="white", font=("Segoe UI", 9, "bold"),
-        width=14, command=lambda: handle_user_input("UPDATE")
+    ttk.Button(
+        btn_frame, text="Update Selected",
+        width=15, command=lambda: handle_user_input("UPDATE")
     ).grid(row=0, column=1, padx=4, pady=4)
 
-    tk.Button(
-        btn_frame, text="Cancel Selected", bg="#dc2626", fg="white", font=("Segoe UI", 9, "bold"),
-        width=14, command=lambda: handle_user_input("CANCEL")
+    ttk.Button(
+        btn_frame, text="Cancel Selected",
+        width=15, command=lambda: handle_user_input("CANCEL")
     ).grid(row=1, column=0, padx=4, pady=4)
 
-    tk.Button(
-        btn_frame, text="Clear / New Mode", bg="#64748b", fg="white", font=("Segoe UI", 9),
-        width=14, command=lambda: handle_user_input("CLEAR")
+    ttk.Button(
+        btn_frame, text="Clear / New Mode",
+        width=15, command=lambda: handle_user_input("CLEAR")
     ).grid(row=1, column=1, padx=4, pady=4)
-
-    tk.Button(
-        toolbar, text="Reset Filter", command=lambda: (search_var.set(""), handle_user_input("REFRESH"))
-    ).pack(side=tk.RIGHT)
 
     handle_user_input("REFRESH")
 

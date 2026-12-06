@@ -36,9 +36,23 @@ def binary_search_booking(sorted_bookings, target_booking_id):
             high = mid - 1
     return None
 
-def sort_bookings(bookings, sort_key):
+def _get_sort_tuple(booking, sort_key):
+    # Ép room_id về số nguyên để tránh lỗi so sánh chuỗi ("100" < "30")
+    room_num = int(booking.room_id) if str(booking.room_id).isdigit() else str(booking.room_id)
+    
+    if sort_key == "room_id":
+        return (room_num, booking.date, int(booking.start_time), int(booking.booking_id))
+    elif sort_key == "date":
+        return (booking.date, int(booking.start_time), room_num, int(booking.booking_id))
+    elif sort_key == "start_time":
+        return (int(booking.start_time), booking.date, room_num, int(booking.booking_id))
+    else:  # mặc định: booking_id
+        return (int(booking.booking_id),)
+
+
+def sort_bookings(bookings, sort_key="booking_id"):
     if len(bookings) <= 1:
-        return bookings
+        return list(bookings)
 
     mid = len(bookings) // 2
     left_half = sort_bookings(bookings[:mid], sort_key)
@@ -46,11 +60,12 @@ def sort_bookings(bookings, sort_key):
 
     return _merge(left_half, right_half, sort_key)
 
+
 def _merge(left, right, sort_key):
     merged = []
     i = j = 0
     while i < len(left) and j < len(right):
-        if getattr(left[i], sort_key) <= getattr(right[j], sort_key):
+        if _get_sort_tuple(left[i], sort_key) <= _get_sort_tuple(right[j], sort_key):
             merged.append(left[i])
             i += 1
         else:
