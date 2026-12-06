@@ -29,7 +29,9 @@ class Room:
         )
 
 class Booking:
-    def __init__(self, booking_id, room_id, student_id, student_name, date, start_time, end_time, status):
+    def __init__(self, booking_id, 
+                 room_id, student_id, 
+                 student_name, date, start_time, end_time, status):
         self.booking_id = booking_id
         self.room_id = room_id
         self.student_id = student_id
