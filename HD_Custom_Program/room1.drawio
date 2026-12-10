@@ -1,0 +1,104 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="ZRujaptmmj8OZ3pEgNJ5">
+    <mxGraphModel dx="1176" dy="906" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TD\n    main[\&quot;main()&lt;br/&gt;(main_ui.py)\&quot;]\n    load_d[\&quot;load_data()&lt;br/&gt;(storage_manager.py)\&quot;]\n    draw_ui[\&quot;draw_ui(root, rooms, bookings)&lt;br/&gt;(main_ui.py)\&quot;]\n    service[\&quot;Booking Service Operations&lt;br/&gt;(booking_service.py)\&quot;]\n    save_d[\&quot;save_data()&lt;br/&gt;(storage_manager.py)\&quot;]\n    models[\&quot;Data Models&lt;br/&gt;(Room, Booking, BookingStatus)\&quot;]\n\n    main &lt;--&gt;|\&quot;rooms, bookings (Lists)\&quot;| load_d\n    main --&gt;|\&quot;root, rooms, bookings\&quot;| draw_ui\n    draw_ui &lt;--&gt;|\&quot;form_data / (ok, msg)\&quot;| service\n    service --&gt;|\&quot;bookings_file, bookings\&quot;| save_d\n    load_d &lt;--&gt;|\&quot;JSON dict &lt;-&gt; Objects\&quot;| models\n    save_d --&gt;|\&quot;Objects -&gt; JSON dict\&quot;| models&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="RjymmJ6jR5nREXUkbR2v-51">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="main()&#xa;(main_ui.py)" mermaidId="n:main" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="main()&#xa;(main_ui.py)" id="RjymmJ6jR5nREXUkbR2v-52">
+          <mxCell parent="RjymmJ6jR5nREXUkbR2v-51" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="145" y="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="load_data()&#xa;(storage_manager.py)" mermaidId="n:load_d" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="load_data()&#xa;(storage_manager.py)" id="RjymmJ6jR5nREXUkbR2v-53">
+          <mxCell parent="RjymmJ6jR5nREXUkbR2v-51" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="49" y="230" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="draw_ui(root, rooms, bookings)&#xa;(main_ui.py)" mermaidId="n:draw_ui" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="draw_ui(root, rooms, bookings)&#xa;(main_ui.py)" id="RjymmJ6jR5nREXUkbR2v-54">
+          <mxCell parent="RjymmJ6jR5nREXUkbR2v-51" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="251" y="220" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Booking Service Operations&#xa;(booking_service.py)" mermaidId="n:service" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Booking Service Operations&#xa;(booking_service.py)" id="RjymmJ6jR5nREXUkbR2v-55">
+          <mxCell parent="RjymmJ6jR5nREXUkbR2v-51" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="649" y="230" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="save_data()&#xa;(storage_manager.py)" mermaidId="n:save_d" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="save_data()&#xa;(storage_manager.py)" id="RjymmJ6jR5nREXUkbR2v-56">
+          <mxCell parent="RjymmJ6jR5nREXUkbR2v-51" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="649" y="403" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Data Models&#xa;(Room, Booking, BookingStatus)" mermaidId="n:models" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Data Models&#xa;(Room, Booking, BookingStatus)" id="RjymmJ6jR5nREXUkbR2v-57">
+          <mxCell parent="RjymmJ6jR5nREXUkbR2v-51" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="230" y="403" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="rooms, bookings (Lists)" mermaidId="e:main-&gt;load_d#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.36;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;sourcePerimeterSpacing=4;" mermaidBaseValue="rooms, bookings (Lists)" id="RjymmJ6jR5nREXUkbR2v-58">
+          <mxCell edge="1" parent="RjymmJ6jR5nREXUkbR2v-51" source="RjymmJ6jR5nREXUkbR2v-52" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.36;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;sourcePerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="RjymmJ6jR5nREXUkbR2v-53">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="199" y="107" />
+                <mxPoint x="125" y="107" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="root, rooms, bookings" mermaidId="e:main-&gt;draw_ui#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.64;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="root, rooms, bookings" id="RjymmJ6jR5nREXUkbR2v-59">
+          <mxCell edge="1" parent="RjymmJ6jR5nREXUkbR2v-51" source="RjymmJ6jR5nREXUkbR2v-52" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.64;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="RjymmJ6jR5nREXUkbR2v-54">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="243" y="107" />
+                <mxPoint x="317" y="107" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="form_data / (ok, msg)" mermaidId="e:draw_ui-&gt;service#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;sourcePerimeterSpacing=4;" mermaidBaseValue="form_data / (ok, msg)" id="RjymmJ6jR5nREXUkbR2v-60">
+          <mxCell edge="1" parent="RjymmJ6jR5nREXUkbR2v-51" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;sourcePerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;entryDx=0;entryDy=0;" target="RjymmJ6jR5nREXUkbR2v-55">
+            <mxGeometry relative="1" x="0.0965" y="4" as="geometry">
+              <mxPoint x="1" y="1" as="offset" />
+              <Array as="points">
+                <mxPoint x="494.5" y="270" />
+                <mxPoint x="494.5" y="273.5" />
+              </Array>
+              <mxPoint x="409" y="270" as="sourcePoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="bookings_file, bookings" mermaidId="e:service-&gt;save_d#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="bookings_file, bookings" id="RjymmJ6jR5nREXUkbR2v-61">
+          <mxCell edge="1" parent="RjymmJ6jR5nREXUkbR2v-51" source="RjymmJ6jR5nREXUkbR2v-55" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="RjymmJ6jR5nREXUkbR2v-56">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="JSON dict &lt;-&gt; Objects" mermaidId="e:load_d-&gt;models#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;sourcePerimeterSpacing=4;" mermaidBaseValue="JSON dict &lt;-&gt; Objects" id="RjymmJ6jR5nREXUkbR2v-62">
+          <mxCell edge="1" parent="RjymmJ6jR5nREXUkbR2v-51" source="RjymmJ6jR5nREXUkbR2v-53" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;sourcePerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;entryDx=0;entryDy=0;" target="RjymmJ6jR5nREXUkbR2v-57">
+            <mxGeometry relative="1" x="-0.3477" as="geometry">
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Objects -&amp;gt; JSON dict" mermaidId="e:save_d-&gt;models#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Objects -&gt; JSON dict" id="RjymmJ6jR5nREXUkbR2v-63">
+          <mxCell edge="1" parent="RjymmJ6jR5nREXUkbR2v-51" source="RjymmJ6jR5nREXUkbR2v-56" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0;exitY=0.5;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;exitDx=0;exitDy=0;endFill=1;entryX=0.998;entryY=0.444;entryDx=0;entryDy=0;entryPerimeter=0;" target="RjymmJ6jR5nREXUkbR2v-57">
+            <mxGeometry relative="1" x="-0.0427" y="-5" as="geometry">
+              <mxPoint as="offset" />
+              <Array as="points">
+                <mxPoint x="649" y="441.2" />
+                <mxPoint x="390" y="441.2" />
+              </Array>
+              <mxPoint x="667" y="441.21000000000004" as="sourcePoint" />
+              <mxPoint x="390" y="410" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

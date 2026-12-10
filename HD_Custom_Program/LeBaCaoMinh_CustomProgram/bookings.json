@@ -1,0 +1,212 @@
+[
+    {
+        "booking_id": 1015,
+        "room_id": "308",
+        "student_id": "SWC00145",
+        "student_name": "Nguyen Hoang Nam",
+        "date": "2026-12-10",
+        "start_time": 840,
+        "end_time": 960,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1003,
+        "room_id": "301",
+        "student_id": "SWC00082",
+        "student_name": "Le Ba Cao Minh",
+        "date": "2026-12-05",
+        "start_time": 540,
+        "end_time": 660,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1019,
+        "room_id": "304",
+        "student_id": "SWC00210",
+        "student_name": "Tran Minh Thu",
+        "date": "2026-11-28",
+        "start_time": 480,
+        "end_time": 540,
+        "status": "CANCELLED"
+    },
+    {
+        "booking_id": 1007,
+        "room_id": "304",
+        "student_id": "SWC00304",
+        "student_name": "Pham Gia Huy",
+        "date": "2026-12-05",
+        "start_time": 660,
+        "end_time": 780,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1011,
+        "room_id": "302",
+        "student_id": "SWC00082",
+        "student_name": "Le Ba Cao Minh",
+        "date": "2026-12-02",
+        "start_time": 780,
+        "end_time": 900,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1001,
+        "room_id": "307",
+        "student_id": "SWC00419",
+        "student_name": "Vo Khanh Linh",
+        "date": "2026-12-08",
+        "start_time": 540,
+        "end_time": 600,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1018,
+        "room_id": "303",
+        "student_id": "SWC00145",
+        "student_name": "Nguyen Hoang Nam",
+        "date": "2026-12-05",
+        "start_time": 900,
+        "end_time": 1020,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1005,
+        "room_id": "308",
+        "student_id": "SWC00512",
+        "student_name": "Dang Quoc Bao",
+        "date": "2026-11-30",
+        "start_time": 600,
+        "end_time": 720,
+        "status": "CANCELLED"
+    },
+    {
+        "booking_id": 1014,
+        "room_id": "301",
+        "student_id": "SWC00210",
+        "student_name": "Tran Minh Thu",
+        "date": "2026-12-12",
+        "start_time": 510,
+        "end_time": 630,
+        "status": "CANCELLED"
+    },
+    {
+        "booking_id": 1009,
+        "room_id": "304",
+        "student_id": "SWC00678",
+        "student_name": "Bui Thanh Truc",
+        "date": "2026-12-02",
+        "start_time": 540,
+        "end_time": 660,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1020,
+        "room_id": "302",
+        "student_id": "SWC00304",
+        "student_name": "Pham Gia Huy",
+        "date": "2026-12-15",
+        "start_time": 960,
+        "end_time": 1080,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1002,
+        "room_id": "306",
+        "student_id": "SWC00082",
+        "student_name": "Le Ba Cao Minh",
+        "date": "2026-11-25",
+        "start_time": 600,
+        "end_time": 660,
+        "status": "CANCELLED"
+    },
+    {
+        "booking_id": 1012,
+        "room_id": "303",
+        "student_id": "SWC00789",
+        "student_name": "Doan Nhat Quang",
+        "date": "2026-12-08",
+        "start_time": 720,
+        "end_time": 840,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1006,
+        "room_id": "307",
+        "student_id": "SWC00512",
+        "student_name": "Dang Quoc Bao",
+        "date": "2026-12-05",
+        "start_time": 480,
+        "end_time": 540,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1017,
+        "room_id": "304",
+        "student_id": "SWC00419",
+        "student_name": "Vo Khanh Linh",
+        "date": "2026-12-02",
+        "start_time": 660,
+        "end_time": 780,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1004,
+        "room_id": "308",
+        "student_id": "SWC00678",
+        "student_name": "Bui Thanh Truc",
+        "date": "2026-12-12",
+        "start_time": 840,
+        "end_time": 960,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1013,
+        "room_id": "304",
+        "student_id": "SWC00801",
+        "student_name": "Huynh Ngoc Anh",
+        "date": "2026-12-10",
+        "start_time": 540,
+        "end_time": 660,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1008,
+        "room_id": "302",
+        "student_id": "SWC00789",
+        "student_name": "Doan Nhat Quang",
+        "date": "2026-11-28",
+        "start_time": 900,
+        "end_time": 1020,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1016,
+        "room_id": "306",
+        "student_id": "SWC00801",
+        "student_name": "Huynh Ngoc Anh",
+        "date": "2026-12-15",
+        "start_time": 600,
+        "end_time": 720,
+        "status": "CANCELLED"
+    },
+    {
+        "booking_id": 1010,
+        "room_id": "307",
+        "student_id": "SWC00145",
+        "student_name": "Nguyen Hoang Nam",
+        "date": "2026-11-30",
+        "start_time": 780,
+        "end_time": 840,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1021,
+        "room_id": "301",
+        "student_id": "SWC00082",
+        "student_name": "Mon",
+        "date": "2026-12-20",
+        "start_time": 540,
+        "end_time": 660,
+        "status": "CONFIRMED"
+    }
+]

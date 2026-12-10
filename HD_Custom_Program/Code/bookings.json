@@ -31,7 +31,7 @@
     },
     {
         "booking_id": 1007,
-        "room_id": "306",
+        "room_id": "304",
         "student_id": "SWC00304",
         "student_name": "Pham Gia Huy",
         "date": "2026-12-05",
@@ -87,7 +87,7 @@
         "date": "2026-12-12",
         "start_time": 510,
         "end_time": 630,
-        "status": "CONFIRMED"
+        "status": "CANCELLED"
     },
     {
         "booking_id": 1009,
@@ -124,7 +124,7 @@
         "room_id": "303",
         "student_id": "SWC00789",
         "student_name": "Doan Nhat Quang",
-        "date": "2026-12-08",
+        "date": "2026-15-12",
         "start_time": 720,
         "end_time": 840,
         "status": "CONFIRMED"
@@ -141,7 +141,7 @@
     },
     {
         "booking_id": 1017,
-        "room_id": "301",
+        "room_id": "304",
         "student_id": "SWC00419",
         "student_name": "Vo Khanh Linh",
         "date": "2026-12-02",
@@ -197,6 +197,46 @@
         "date": "2026-11-30",
         "start_time": 780,
         "end_time": 840,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1021,
+        "room_id": "302",
+        "student_id": "SWC00082",
+        "student_name": "Mon",
+        "date": "2026-12-20",
+        "start_time": 540,
+        "end_time": 660,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1022,
+        "room_id": "304",
+        "student_id": "SWC00082",
+        "student_name": "Le Ba Cao Minh",
+        "date": "2026-12-09",
+        "start_time": 840,
+        "end_time": 1020,
+        "status": "CANCELLED"
+    },
+    {
+        "booking_id": 1023,
+        "room_id": "306",
+        "student_id": "SWC00082",
+        "student_name": "Le Ba Cao Minh",
+        "date": "2026-11-20",
+        "start_time": 600,
+        "end_time": 660,
+        "status": "CONFIRMED"
+    },
+    {
+        "booking_id": 1024,
+        "room_id": "301",
+        "student_id": "SWC00082",
+        "student_name": "Le Ba Cao Minh",
+        "date": "2026-12-05",
+        "start_time": 660,
+        "end_time": 675,
         "status": "CONFIRMED"
     }
 ]

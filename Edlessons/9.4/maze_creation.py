@@ -113,7 +113,7 @@ def search(cell_x, cell_y):
     if not maze[cell_x][cell_y].vacant:
         return None
     # Base case: reached the east wall (exit)
-    if cell_x == (MAP_WIDTH // CELL_DIM) - 1:
+    if cell_x == (MAP_WIDTH // CELL_DIM) - 1 or cell_y == (MAP_HEIGHT // CELL_DIM) - 1 :
         if DEBUG:  # debug
             print("End of one path x:", cell_x, "y:", cell_y)
 
