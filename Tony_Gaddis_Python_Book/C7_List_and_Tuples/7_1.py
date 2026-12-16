@@ -5,13 +5,26 @@
 
 from enum import Enum
 
-class DAYS_IN_WEEK (Enum):
-    MONDAY = 1
-    TUESDAY = 2
-    WEDNESDAY = 3
-    THURSDAY = 4
-    FRIDAY = 5
-    SATURDAY = 6
-    SUNDAY = 7
+DAYS_IN_WEEK = {
+    '1' : 'MONDAY',
+    '2' : 'TUESDAY',
+    '3' : 'WEDNESDAY',
+    '4' : 'THURSDAY',
+    '5' : 'FRIDAY',
+    '6' : 'SATURDAY',
+    '7' : 'SUNDAY'
+}
 
-    
+def get_sales() -> list:
+    sales = []
+    for d in range(7):
+        day_sale = int(input(f"Enter the total sale for {DAYS_IN_WEEK[f'{d+1}']}: "))
+        sales.append(day_sale)
+    return sales
+
+def main():
+    sales = get_sales()
+    print(sales)
+
+if __name__ == '__main__':
+    main()
