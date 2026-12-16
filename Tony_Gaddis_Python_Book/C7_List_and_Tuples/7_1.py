@@ -22,9 +22,15 @@ def get_sales() -> list:
         sales.append(day_sale)
     return sales
 
+def total_sales(sales: list[int]) -> int:
+    total = 0 
+    for s in sales:
+        total += s
+    return total
+
 def main():
     sales = get_sales()
-    print(sales)
+    print(f"Your week's total sales is {total_sales(sales)}")
 
 if __name__ == '__main__':
     main()
