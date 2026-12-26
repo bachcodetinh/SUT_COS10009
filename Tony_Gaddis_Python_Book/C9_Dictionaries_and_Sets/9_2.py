@@ -8,6 +8,7 @@
 # The program should keep a count of the number of correct and incorrect responses. 
 # (As an alternative to the U.S. states, 
 # the program can use the names of countries and their capitals.)
+import random
 
 states_and_capital = {
     "Alabama" : "Montgomery",
@@ -62,19 +63,31 @@ states_and_capital = {
     "Wyoming" : "Cheyenne"
 }
 
+state_list = list(states_and_capital.keys())
+
 def quiz():
-    pass
+    state = random.choice(state_list)
+    answer = input(f"What is the capital of {state}: ")
+    if answer.strip().lower() == states_and_capital[state].strip().lower():
+        mark = 1
+    else:
+        mark = 0
+    return mark
 
 def main():
     correct = 0
     wrong = 0 
-    cont = "y"
     print("Welcome to the Capital quiz!")
+    cont = input("Do you want to answer 1 question(y/n): ")
     while cont.lower() != "n": 
-        print(f"Toal correct answers: {correct}\nTotal wrong answers: {wrong}")
+        mark = quiz()
+        if mark == 1:
+            correct += 1
+        else: 
+            wrong += 1
         cont = input("Do you want to answer 1 question(y/n): ")
-        quiz()
-        print(cont)
+
+    print(f"Total correct answers: {correct}\nTotal wrong answers: {wrong}")
     print("Goodbye!")
 
 if __name__ == "__main__":
