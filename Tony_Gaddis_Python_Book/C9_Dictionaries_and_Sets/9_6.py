@@ -20,6 +20,8 @@ def read_file(name :str) -> list:
 def print_set(Set :set) -> None:
     for item in Set:
         print(item, end = ',')
+    print()
+    print()
 
 def main():
     file_1 = read_file("second_sample_words_file.txt")
@@ -28,8 +30,22 @@ def main():
     set_2 = set(file_2)
     union = set_1 | set_2
     difference = set_1 - set_2
+    intersection = set_1 & set_2
+    sym_diff = set_1 ^ set_2
 
-    print(f"All the unique words contained in both files: ")
-    print_set(union - difference)
+    print("All the unique words contained in both files: ")
+    print_set(union)
+
+    print("Words that appear in both files: ")
+    print_set(intersection)
+
+    print("Words that appear in the first file but not the second: ")
+    print_set(set_1 - intersection)
+
+    print("Words that appear in the second file but not the first: ")
+    print_set(set_2 - intersection)
+
+    print("Words that appear in either the first or second file, but not both: ")
+    print_set(sym_diff)
 if __name__ == "__main__":
     main()
