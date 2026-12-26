@@ -17,11 +17,19 @@ def read_file(name :str) -> list:
             raw[i] = raw[i].rstrip('\n')
     return raw
 
+def print_set(Set :set) -> None:
+    for item in Set:
+        print(item, end = ',')
+
 def main():
     file_1 = read_file("second_sample_words_file.txt")
     file_2 = read_file("third_sample_words_file.txt")
-    print(file_1)
-    print(file_2)
+    set_1 = set(file_1)
+    set_2 = set(file_2)
+    union = set_1 | set_2
+    difference = set_1 - set_2
 
+    print(f"All the unique words contained in both files: ")
+    print_set(union - difference)
 if __name__ == "__main__":
     main()
