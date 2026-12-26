@@ -61,3 +61,21 @@ states_and_capital = {
     "Wisconsin" : "Madison",
     "Wyoming" : "Cheyenne"
 }
+
+def quiz():
+    pass
+
+def main():
+    correct = 0
+    wrong = 0 
+    cont = "y"
+    print("Welcome to the Capital quiz!")
+    while cont.lower() != "n": 
+        print(f"Toal correct answers: {correct}\nTotal wrong answers: {wrong}")
+        cont = input("Do you want to answer 1 question(y/n): ")
+        quiz()
+        print(cont)
+    print("Goodbye!")
+
+if __name__ == "__main__":
+    main()
