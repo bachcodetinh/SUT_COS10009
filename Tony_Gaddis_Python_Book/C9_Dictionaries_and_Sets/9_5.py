@@ -12,3 +12,16 @@
 
 # The program should either display the frequency of each word 
 # or create a second file containing a list of each word and its frequency.
+def read_file(name :str) -> list:
+    with open(name, "r") as file:
+        raw = file.readlines()
+        for i in range(len(raw)):
+            raw[i] = raw[i].rstrip('\n')
+    return raw
+
+def main():
+    words = read_file("sample_words_file.txt")
+    print(words)
+
+if __name__ == "__main__":
+    main()
