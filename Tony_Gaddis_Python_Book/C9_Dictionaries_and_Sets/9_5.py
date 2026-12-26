@@ -19,9 +19,19 @@ def read_file(name :str) -> list:
             raw[i] = raw[i].rstrip('\n')
     return raw
 
+def process_list(raw :list) -> dict:
+    clean = {}
+    for i in raw:
+        freq = raw.count(i)
+        if i not in clean:
+            clean[i] = freq
+    return clean
+
 def main():
     words = read_file("sample_words_file.txt")
-    print(words)
+    word_frequency = process_list(words)
+    print(word_frequency)
+
 
 if __name__ == "__main__":
     main()
