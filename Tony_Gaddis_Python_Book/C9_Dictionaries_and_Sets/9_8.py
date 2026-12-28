@@ -17,6 +17,7 @@
 # When testing this program, use fake names and email addresses.
 
 import pickle
+import os
 
 # emails = {
 #     "Liam Carter": "liam.carter@example.com",
@@ -82,9 +83,12 @@ MENU = {
 def SelectMenu(menu :dict) -> None:
     print("Email main menu: \n")
     for i in menu:
-        print(i)
+        print(i, MENU[i])
     opt = int(input("Please choose an option (1-5): "))
     return opt
+
+def Cont() -> str:
+    return input("\nDo you want to continue this function (y/n): ")
 
 def OpenFile(file :str) -> dict:
     with open(file, 'rb') as inputfile:
@@ -96,39 +100,53 @@ def CloseFile(email :dict, file: str) -> None:
         pickle.dump(email,outputfile)
 
 def MenuFunction(opt :int, mail :dict) -> None:
-    cont = True
-    while cont == True: 
         match opt:
             case 1:
-                cont = LookUp(mail)
+                LookUp(mail)
+                return True
             case 2: 
-                cont = Add(mail)
+                Add(mail)
+                return True
             case 3:
-                cont =Change(mail)
+                Change(mail)
+                return True
             case 4:
-                cont = Delete(mail)
+                Delete(mail)
+                return True
             case 5:
-                cont = False
-    print("\nGoodbye!")
+                return False
+
+    
 
 def LookUp(mail :dict):
-    pass
+    cont = "y"
+    while cont.lower() != "n":
+        name = input("\nEnter a name: ")
+        if name in mail:
+            print(f"{name}'s email is {mail[name]}")
+            cont = Cont()
+        else:
+            print(f"{name} is not in the email list")
+            cont = Cont()
 
 def Add(mail :dict):
-    pass
+    return False
 
 def Change(mail :dict):
-    pass
+    return False
 
 def Delete(mail :dict):
-    pass
+    return False
 
 def main():
-    file = "name_email.txt"
+    file = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'name_email.txt')
     mail_dict = OpenFile(file)
-    opt = SelectMenu(MENU)
-    print(f"\nYou chose: {MENU[opt]}")
-    MenuFunction(opt, mail_dict)
+    cont = True
+    while cont == True: 
+        opt = SelectMenu(MENU)
+        print(f"\nYou chose: {MENU[opt]}")
+        cont = MenuFunction(opt, mail_dict)
+    print("\nGoodbye!")
     CloseFile(mail_dict, file)
 
 if __name__ == "__main__":
