@@ -147,7 +147,15 @@ def Change(mail :dict):
             cont = Cont()
 
 def Delete(mail :dict):
-    return False
+    cont = "y"
+    while cont.lower() != "n":
+        name = input("\nEnter the name that you want to delete: ")
+        if name in mail:
+            del mail[name] 
+            cont = Cont()
+        else:
+            print(f"{name} is not in the email list")
+            cont = Cont()
 
 def main():
     file = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'name_email.txt')
