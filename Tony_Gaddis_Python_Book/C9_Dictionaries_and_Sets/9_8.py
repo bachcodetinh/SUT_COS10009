@@ -116,8 +116,6 @@ def MenuFunction(opt :int, mail :dict) -> None:
             case 5:
                 return False
 
-    
-
 def LookUp(mail :dict):
     cont = "y"
     while cont.lower() != "n":
@@ -130,7 +128,11 @@ def LookUp(mail :dict):
             cont = Cont()
 
 def Add(mail :dict):
-    return False
+    cont = "y"
+    while cont.lower() != "n":
+        name = input("\nEnter a name: ")
+        mail[name] = input("Enter email: ")
+        cont = Cont()
 
 def Change(mail :dict):
     return False
