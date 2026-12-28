@@ -135,7 +135,16 @@ def Add(mail :dict):
         cont = Cont()
 
 def Change(mail :dict):
-    return False
+    cont = "y"
+    while cont.lower() != "n":
+        name = input("\nEnter the name that you want to change their's email: ")
+        if name in mail:
+            new_mail = input("\nEnter new email: ")
+            mail[name] = new_mail
+            cont = Cont()
+        else:
+            print(f"{name} is not in the email list")
+            cont = Cont()
 
 def Delete(mail :dict):
     return False
