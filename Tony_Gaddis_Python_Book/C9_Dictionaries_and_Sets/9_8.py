@@ -75,14 +75,15 @@ MENU = {
     1 : "Look up a person's email address",
     2 : "Add a new name and email address",
     3 : "Change an existing email address",
-    4 : "Delete an existing name and email address"
+    4 : "Delete an existing name and email address",
+    5 : "Exit the program"
 }
 
 def SelectMenu(menu :dict) -> None:
     print("Email main menu: \n")
     for i in menu:
         print(i)
-    opt = int(input("Please choose an option (1-4): "))
+    opt = int(input("Please choose an option (1-5): "))
     return opt
 
 def OpenFile(file :str) -> dict:
@@ -94,12 +95,40 @@ def CloseFile(email :dict, file: str) -> None:
     with open(file, 'wb') as outputfile:
         pickle.dump(email,outputfile)
 
+def MenuFunction(opt :int, mail :dict) -> None:
+    cont = True
+    while cont == True: 
+        match opt:
+            case 1:
+                cont = LookUp(mail)
+            case 2: 
+                cont = Add(mail)
+            case 3:
+                cont =Change(mail)
+            case 4:
+                cont = Delete(mail)
+            case 5:
+                cont = False
+    print("\nGoodbye!")
+
+def LookUp(mail :dict):
+    pass
+
+def Add(mail :dict):
+    pass
+
+def Change(mail :dict):
+    pass
+
+def Delete(mail :dict):
+    pass
+
 def main():
     file = "name_email.txt"
     mail_dict = OpenFile(file)
-    opt = input(SelectMenu(MENU))
-    print(opt)
-    print(mail_dict)
+    opt = SelectMenu(MENU)
+    print(f"\nYou chose: {MENU[opt]}")
+    MenuFunction(opt, mail_dict)
     CloseFile(mail_dict, file)
 
 if __name__ == "__main__":
